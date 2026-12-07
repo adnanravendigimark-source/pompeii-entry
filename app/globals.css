@@ -1,9 +1,18 @@
+/* Hallmark v2.0.0 · scope: homepage hero only · system: DESIGN.md (The Excavated Fresco), no theme dealt · direction: MotionSites mostar-guide, first frame · signature: giant POMPEII set behind a sky-free cut-out of Vesuvius and the Forum */
+/* critique: one idea (the place name inside the landscape); copy kept to admin fields; no scroll choreography, so LCP and reading speed stay first */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Admin toast notifications */
@@ -21,6 +30,7 @@ html {
 body {
   background-color: #FAF9F6;
   color: #243010;
+  overflow-x: clip;
 }
 
 /* Default brand-color CSS variables — space-separated RGB triplets.
@@ -34,6 +44,9 @@ body {
   --color-maya-charcoal: 36 48 16; /* #243010 - Deep Roman Olive Slate */
   --color-gold-400: 201 158 75; /* #C99E4B - Warm Roman Gold */
   --color-maya-emerald: 168 67 43; /* #A8432B - Terracotta ⭐ */
+
+  /* Soft volcanic-olive halo so light text stays legible on the hero photo */
+  --shadow-photo-text: 0 1px 12px rgb(36 48 16 / 0.55);
 
   /* Compatibility aliases */
   --color-chichen-navy: var(--color-maya-forest);

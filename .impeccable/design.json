@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T10:50:00Z",
+  "title": "Design System: Pompeii Entry Tickets",
+  "extensions": {
+    "colorMeta": {
+      "volcanic-olive": { "role": "primary", "displayName": "Volcanic Olive", "tonalRamp": ["#141c08","#243010","#36451B","#4f6230","#6f8152","#98a682","#c5ceb7","#eef1e9"] },
+      "pompeian-red": { "role": "secondary", "displayName": "Pompeian Red", "tonalRamp": ["#3d150c","#6b2617","#A8432B","#c2604a","#d6877a","#e6b0a6","#f2d6d0","#fbf0ee"] },
+      "ochre-gold": { "role": "tertiary", "displayName": "Ochre Gold", "tonalRamp": ["#3f2f11","#6e5320","#9E762E","#B58A38","#C99E4B","#dcc08a","#ecdcbb","#f8f2e6"] },
+      "alabaster": { "role": "neutral", "displayName": "Alabaster" },
+      "soft-stone": { "role": "neutral", "displayName": "Soft Stone" },
+      "roman-sand": { "role": "neutral", "displayName": "Roman Sand" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero H1 only." },
+      "headline": { "displayName": "Headline", "purpose": "Section H2s." },
+      "label": { "displayName": "Label", "purpose": "Eyebrows, buttons, badges; uppercase tracked." }
+    },
+    "shadows": [
+      { "name": "rest", "value": "0 1px 2px rgba(0,0,0,0.05)", "purpose": "Resting buttons, chips, cards." },
+      { "name": "raised", "value": "0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)", "purpose": "Image tiles, hovered buttons." },
+      { "name": "lifted", "value": "0 25px 50px -12px rgba(0,0,0,0.25)", "purpose": "Hovered tour cards." }
+    ],
+    "motion": [
+      { "name": "standard", "value": "300ms cubic-bezier(0.4,0,0.2,1)", "purpose": "Hover lift, colour fills." },
+      { "name": "image-zoom", "value": "500ms", "purpose": "Image scale on card hover." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" }, { "name": "md", "value": "768px" }, { "name": "lg", "value": "1024px" }, { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "Main booking action.", "html": "<a class=\"ds-btn-primary\" href=\"#\">Explore tickets <span>→</span></a>", "css": ".ds-btn-primary{display:inline-flex;gap:8px;align-items:center;background:#243010;color:#fff;padding:14px 28px;border-radius:8px;font:700 13px/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:all .3s}.ds-btn-primary:hover{background:#36451B;transform:translateY(-2px);box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}.ds-btn-primary:focus-visible{outline:2px solid #B58A38;outline-offset:2px}" },
+    { "name": "Secondary Button", "kind": "button", "refersTo": "button-secondary", "description": "Alternative action beside primary.", "html": "<a class=\"ds-btn-secondary\" href=\"#\">View guided tours</a>", "css": ".ds-btn-secondary{display:inline-flex;align-items:center;background:rgba(255,255,255,.7);color:#243010;border:1px solid rgba(36,48,16,.3);padding:14px 24px;border-radius:8px;font:700 13px/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:all .3s}.ds-btn-secondary:hover{background:#243010;color:#fff}.ds-btn-secondary:focus-visible{outline:2px solid #B58A38;outline-offset:2px}" },
+    { "name": "Eyebrow Chip", "kind": "chip", "refersTo": "chip-eyebrow", "description": "Section label above H2.", "html": "<span class=\"ds-eyebrow\">Must-see ruins</span>", "css": ".ds-eyebrow{display:inline-flex;background:#FAF9F6;border:1px solid #E8E2D5;color:#B58A38;padding:4px 14px;border-radius:9999px;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}" },
+    { "name": "Tour Card", "kind": "card", "refersTo": "card-tour", "description": "Tour/ticket listing card.", "html": "<article class=\"ds-card\"><div class=\"ds-card-img\"></div><div class=\"ds-card-body\"><h3>Pompeii skip-the-line ticket</h3><p>Fast-track entry to the archaeological park.</p></div></article>", "css": ".ds-card{width:280px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:all .3s}.ds-card:hover{transform:translateY(-4px);box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}.ds-card-img{aspect-ratio:4/3;background:#E8E2D5}.ds-card-body{padding:24px}.ds-card h3{margin:0;font:600 16px/1.35 'Cormorant Garamond',Georgia,serif;color:#243010}.ds-card p{margin:6px 0 0;font:400 14px/1.5 system-ui,sans-serif;color:rgba(36,48,16,.6)}" },
+    { "name": "Gold Badge", "kind": "chip", "refersTo": "badge-gold", "description": "Best-seller tag on cards.", "html": "<span class=\"ds-badge\">★ Best seller</span>", "css": ".ds-badge{display:inline-flex;gap:4px;background:linear-gradient(90deg,#B58A38,#9E762E);color:#fff;padding:4px 12px;border-radius:9999px;font:600 12px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em}" }
+  ],
+  "narrative": {
+    "northStar": "The Excavated Fresco",
+    "overview": "The site should feel like a restored Pompeian wall: a warm alabaster plaster ground, dark volcanic-olive lettering, and small, deliberate touches of Pompeian red and ochre gold where a fresco painter would have spent pigment. Serif headlines carry the classical voice; a plain system sans carries everything practical (prices, times, instructions) so facts read quickly.",
+    "keyCharacteristics": ["Warm alabaster and stone backgrounds, never pure white pages","Cormorant Garamond for all headings; system sans for body and data","Volcanic olive is the working colour (text, primary buttons); red and gold are accents","Real, correctly identified Pompeii photography only","Soft, lift-on-hover depth; refined and restrained components"],
+    "rules": [
+      { "name": "The Pigment Budget Rule", "body": "Pompeian red and ochre gold together cover no more than about 10% of any screen; the rest is plaster and olive.", "section": "colors" },
+      { "name": "The Legacy Name Rule", "body": "Tailwind names maya, chichen, emerald, navy are inherited from another project. Use them by their resolved value, and don't add new tokens under those names.", "section": "colors" },
+      { "name": "The One Serif Rule", "body": "Every heading uses the display font (font-display). The current hero H1 uses Tailwind's font-serif (Georgia); that is drift, not a variant.", "section": "typography" },
+      { "name": "The Lift-on-Intent Rule", "body": "Depth increases only in response to hover or focus; resting surfaces stay low.", "section": "elevation" }
+    ],
+    "dos": ["Do use only real, correctly identified Pompeii photographs (public domain/CC0, or credited).","Do set every heading in Cormorant Garamond (font-display).","Do keep red and gold to accents (Pigment Budget Rule).","Do keep prices, hours and instructions in the system sans for scannability."],
+    "donts": ["Don't use photos of other Roman sites (Rome's Forum, Nîmes arena) presented as Pompeii.","Don't introduce new colours outside this palette or new tokens under legacy names.","Don't make claims in UI badges the business can't back (for example round-the-clock support)."]
+  }
+}
