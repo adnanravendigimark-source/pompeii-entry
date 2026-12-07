@@ -12,7 +12,6 @@ import BlogSection from "@/components/BlogSection";
 import FAQSection from "@/components/FAQSection";
 import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
-import { getTours } from "@/lib/data";
 import { getHomepageContent } from "@/lib/homepage";
 import { resolveRobots, resolveCanonical, resolveOg, stripHtml } from "@/lib/seo";
 
@@ -43,38 +42,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  // Product structured data for the featured tours — makes them eligible
-  // for star-rating rich results in search.
-  const tours = await getTours();
-  const productJsonLd = tours
-    .filter((t) => t.featured)
-    .map((t) => ({
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: t.title,
-      // t.description is admin-entered rich text (bold/links/lists) —
-      // structured data needs plain text, so tags are stripped here; the
-      // tour card itself renders the real formatted HTML.
-      description: t.description.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
-      // Google Search Console's Merchant listings check flags Product
-      // structured data missing an "image" as a critical error — t.image
-      // is already an absolute URL (Unsplash/Blob), so no SITE_URL prefix
-      // needed here.
-      image: t.image,
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: t.rating,
-        reviewCount: t.reviews,
-      },
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "EUR",
-        price: t.price,
-        availability: "https://schema.org/InStock",
-        url: t.href,
-      },
-    }));
-
   return (
     <>
       <Header />
@@ -93,13 +60,6 @@ export default async function HomePage() {
         <div className="h-20 sm:hidden" aria-hidden="true" />
       </main>
       <Footer />
-      {productJsonLd.map((data, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-        />
-      ))}
     </>
   );
 }
