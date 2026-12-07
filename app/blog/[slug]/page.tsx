@@ -58,7 +58,10 @@ export async function generateMetadata({
     { title: post.metaTitle, description: post.metaDescription, image: post.image }
   );
   return {
-    title: post.metaTitle,
+    // Blog titles already name the topic, and the layout's
+    // "%s | Pompeii Entry Tickets" suffix pushed most of them past the
+    // ~60 characters Google shows. Use the post's own meta title as-is.
+    title: { absolute: post.metaTitle },
     description: post.metaDescription,
     alternates: { canonical: resolveCanonical(`/blog/${params.slug}`, post.canonicalUrl) },
     robots: resolveRobots(post.noIndex, post.noFollow),
