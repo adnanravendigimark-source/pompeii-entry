@@ -17,7 +17,7 @@ export interface BlogSeoSettings {
 }
 
 const DEFAULT_SETTINGS: BlogSeoSettings = {
-  metaTitle: "Pompeii Guides & Tips | Pompeii Entry Tickets",
+  metaTitle: "Pompeii Guides & Tips",
   metaDescription:
     "Practical guides for visiting Pompeii — ticket comparisons, best time to go, what to see, and more.",
   canonicalUrl: "",

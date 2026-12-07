@@ -46,7 +46,7 @@ const DEFAULT_CONTACT: ContactPageContent = {
     "Already have an existing booking? Please check your GetYourGuide confirmation voucher for 24/7 direct operator contact and cancellation tools.",
   ctaHeading: "Ready to explore ancient Pompeii?",
   ctaButtonLabel: "Compare Pompeii Tickets & Tours",
-  metaTitle: "Contact Us | Pompeii Entry Tickets",
+  metaTitle: "Contact Us",
   metaDescription:
     "Questions about booking a Pompeii entry ticket or guided tour? Contact our team for assistance.",
   canonicalUrl: "",
