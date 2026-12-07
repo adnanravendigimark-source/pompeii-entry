@@ -25,6 +25,7 @@ const config: Config = {
           400: "#C99E4B",
           500: "#B58A38",  // Roman Ochre Gold ⭐
           600: "#9E762E",
+          700: "#7A5A1F",  // Deep Ochre: small gold text on light backgrounds (≥4.5:1)
         },
         emerald: {
           900: "#243010",  // Deep Roman Olive
